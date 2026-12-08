@@ -1,0 +1,8 @@
+# For running app.py on your own computer (Colab already has most of these)
+torch
+transformers
+gradio>=4
+librosa
+soundfile
+# optional, only for COMPARE_SPEECHBRAIN=1
+speechbrain
