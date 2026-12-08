@@ -1,6 +1,6 @@
 # 🎙️ Language Recognizer – Spoken Language Identification
 
-[עברית](README.he.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/USERNAME/language-recognizer/blob/main/languageRecognizer.ipynb)
+[עברית](README.he.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonathangada09-sys/language-recognizer/blob/main/languageRecognizer.ipynb)
 
 Record a few seconds of speech and a **wav2vec2 model that I fine-tuned** tells you which of five languages is being spoken:
 
@@ -19,9 +19,10 @@ Record a few seconds of speech and a **wav2vec2 model that I fine-tuned** tells 
 5. [Results](#results)
 6. [Demo](#demo)
 7. [How to run it](#how-to-run-it)
-8. [Project structure](#project-structure)
-9. [Limitations and future work](#limitations-and-future-work)
-10. [Credits](#credits)
+8. [Presentation](#presentation)
+9. [Project structure](#project-structure)
+10. [Limitations and future work](#limitations-and-future-work)
+11. [Credits](#credits)
 
 ---
 
@@ -44,7 +45,7 @@ data → preprocessing and augmentation → fine-tuning a pretrained model → e
 3. **Model** – the waveform goes into the fine-tuned wav2vec2 XLS-R network with a classification head. Long recordings are cut into 5-second windows and the probabilities are averaged.
 4. **Output** – a probability for each of the 5 languages; the highest one is the answer.
 
-The answer always comes from my fine-tuned model. The microphone widget can optionally show a ready-made pretrained model (SpeechBrain VoxLingua107) in a small line underneath, **for comparison only**.
+The answer always comes from my fine-tuned model. The demo can optionally show a ready-made pretrained model (SpeechBrain VoxLingua107) in a small line underneath, **for comparison only**.
 
 ## Dataset
 
@@ -115,9 +116,7 @@ The training loss is higher than the validation loss because the training clips 
 
 ## Demo
 
-**Cell 7 – microphone widget inside the notebook.** Press the mic, speak, and see the detected language, a probability bar for every language, playback of the recording and a delete button.
-
-**Cell 9 – web app (Gradio).** Opens a page with a record button and file upload, and prints a public `*.gradio.live` link that works on a phone or any computer for 72 hours. Good for showing the project live.
+**Cell 7 – live demo (Gradio).** Record with the microphone **or upload an audio file** (wav, mp3, m4a…), and see the detected language with a probability bar for every language. It also prints a public `*.gradio.live` link that works on a phone or any computer for 72 hours. The cell doesn't block, so you can run cell 8 while the demo is open.
 
 **Cell 8 – diagnostic.** Tests the model on FLEURS *test* clips (never used in training) and on your last recording, to check whether a wrong answer comes from the audio or from the model.
 
@@ -129,7 +128,7 @@ The training loss is higher than the validation loss because the training clips 
 1. Click **Open in Colab** at the top.
 2. **Runtime → Change runtime type → T4 GPU**.
 3. Run cells 1–6. The first run downloads FLEURS and trains the model, then saves it to `MyDrive/lang_id/model`. Later runs skip training.
-4. Run cell 7 (microphone) or cell 9 (web demo).
+4. Run cell 7 for the live demo, and cell 8 for the extra test.
 
 ### On your own computer
 ```bash
@@ -140,6 +139,10 @@ MODEL_PATH=/path/to/lang_id/model SHARE=0 python app.py
 `MODEL_PATH` is the folder with the trained model (download it from `MyDrive/lang_id/model`).
 The model files are not in this repository because they are too large (over 1 GB).
 
+## Presentation
+
+The slides for presenting the project (in Hebrew): [presentation.pdf](presentation.pdf)
+
 ## Project structure
 
 ```
@@ -147,6 +150,7 @@ The model files are not in this repository because they are too large (over 1 GB
 ├── app.py                     # standalone Gradio web demo
 ├── requirements.txt           # packages for app.py
 ├── images/                    # result figures used in this README
+├── presentation.pdf           # the slides (Hebrew)
 ├── README.md                  # English
 └── README.he.md               # Hebrew
 ```
@@ -159,9 +163,8 @@ The model files are not in this repository because they are too large (over 1 GB
 | 4 | Load the saved model |
 | 5 | Accuracy, precision, recall, F1, classification report, confusion matrix |
 | 6 | Training loss and validation accuracy graphs |
-| 7 | Microphone widget for live language detection |
+| 7 | Live demo: record or upload a file, public link |
 | 8 | Diagnostic on unseen test clips and on the last recording |
-| 9 | Gradio web demo with a public link |
 
 ## Limitations and future work
 - **Only 5 languages.** Any other language is still forced into one of the five.
