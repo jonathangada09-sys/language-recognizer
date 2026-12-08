@@ -2,7 +2,7 @@
 
 # 🎙️ מזהה שפות – זיהוי שפה מדיבור
 
-[English](README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonathangada09-sys/language-recognizer/blob/main/languageRecognizer.ipynb)
+[English](README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/USERNAME/language-recognizer/blob/main/languageRecognizer.ipynb)
 
 מקליטים כמה שניות של דיבור, ו**מודל wav2vec2 שאימנתי** מזהה באיזו מחמש שפות מדברים:
 **אנגלית, ערבית, עברית, ספרדית וסינית (מנדרינית)**.

@@ -1,6 +1,6 @@
 # 🎙️ Language Recognizer – Spoken Language Identification
 
-[עברית](README.he.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonathangada09-sys/language-recognizer/blob/main/languageRecognizer.ipynb)
+[עברית](README.he.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/USERNAME/language-recognizer/blob/main/languageRecognizer.ipynb)
 
 Record a few seconds of speech and a **wav2vec2 model that I fine-tuned** tells you which of five languages is being spoken:
 
